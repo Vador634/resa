@@ -1,3 +1,4 @@
-.env.example, 
-src/db.js, 
-src/server.js
+node_modules/
+.env 
+coverage/
+*.log
