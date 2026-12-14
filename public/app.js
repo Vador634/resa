@@ -1,12 +1,10 @@
 async function loadRooms() {
   const res = await fetch("/api/rooms");
   const rooms = await res.json();
-  document.getElementById("room").innerHTML = rooms
-    .map(
-      (r) =>
-        `<option value="${r.id}">${r.name} (${r.capacity} places)</option>`,
-    )
-    .join("");
+  const options = rooms.map(
+    (r) => new Option(`${r.name} (${r.capacity} places)`, r.id),
+  );
+  document.getElementById("room").replaceChildren(...options);
 }
 
 function formatDate(value) {
@@ -14,15 +12,23 @@ function formatDate(value) {
 }
 
 function render(bookings) {
-  document.getElementById("bookings").innerHTML = bookings
-    .map(
-      (b) => `
-      <div class="booking">
-        <div><b>${b.room}</b> — ${b.title}</div>
-        <div class="when">${formatDate(b.start_at)} → ${formatDate(b.end_at)}</div>
-      </div>`,
-    )
-    .join("");
+  const items = bookings.map((b) => {
+    const item = document.createElement("div");
+    item.className = "booking";
+
+    const what = document.createElement("div");
+    const room = document.createElement("b");
+    room.textContent = b.room;
+    what.append(room, ` — ${b.title}`); // une chaîne passée à append() devient du texte
+
+    const when = document.createElement("div");
+    when.className = "when";
+    when.textContent = `${formatDate(b.start_at)} → ${formatDate(b.end_at)}`;
+
+    item.append(what, when);
+    return item;
+  });
+  document.getElementById("bookings").replaceChildren(...items);
 }
 
 async function loadBookings() {
@@ -49,7 +55,7 @@ async function book() {
     body: JSON.stringify(body),
   });
   const data = await res.json();
-  document.getElementById("message").innerHTML = res.ok
+  document.getElementById("message").textContent = res.ok
     ? "Réservation enregistrée"
     : data.error;
   loadBookings();
