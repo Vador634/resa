@@ -1,0 +1,5 @@
+if git diff --cached --name-only | grep -qE '(^|/)\.env$'; then
+  echo "❌ .env ne doit jamais être commité : git restore --staged .env"
+  exit 1
+fi
+npx lint-staged
