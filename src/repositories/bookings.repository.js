@@ -17,7 +17,8 @@ async function findByRoom(roomId) {
 
 async function search(q) {
   const { rows } = await pool.query(
-    `${SELECT_BOOKINGS} WHERE b.title ILIKE '%${q}%' ORDER BY b.start_at`,
+    `${SELECT_BOOKINGS} WHERE b.title ILIKE $1 ORDER BY b.start_at`,
+    [`%${q}%`],
   );
   return rows;
 }
