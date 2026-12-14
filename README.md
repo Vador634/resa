@@ -44,7 +44,10 @@ npm run dev
 ## Dépannage
 
 **« port is already allocated » / « address already in use »**
-Le port 3000 (application) ou 5432 (PostgreSQL) est déjà pris par un autre programme. Change `PORT` ou `PGPORT` dans ton `.env`, puis relance.
+Le port 3000 (application) ou 5433 (PostgreSQL, valeur de `.env.example`) est déjà pris par un autre programme. Change `PORT` ou `PGPORT` dans ton `.env`, puis relance.
+
+> Le port par défaut est 5433 et non 5432 pour ne pas entrer en conflit avec un PostgreSQL déjà installé sur ta machine.
+> Si tu as créé ton `.env` avant ce changement, il contient encore `PGPORT=5432` : mets-le à jour.
 
 **La base ne contient pas les bonnes tables ou données**
 `db/init.sql` ne s'exécute **que sur un volume vide**, au tout premier démarrage. Pour repartir d'une base neuve :
