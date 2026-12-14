@@ -4,11 +4,11 @@ Résa est une application web de réservation des salles du campus.
 
 ## Prérequis
 
-| Outil | Version | Pourquoi |
-| --- | --- | --- |
-| [Git](https://git-scm.com/) | récente | cloner le dépôt |
-| [Docker](https://docs.docker.com/get-docker/) + Docker Compose **v2** | Compose v2 (`docker compose`, sans tiret) | lancer l'application et PostgreSQL |
-| [Node.js](https://nodejs.org/) | **26** (voir `.nvmrc`) | hooks Git (Lab 2) et développement hors conteneur |
+| Outil                                                                 | Version                                   | Pourquoi                                          |
+| --------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------- |
+| [Git](https://git-scm.com/)                                           | récente                                   | cloner le dépôt                                   |
+| [Docker](https://docs.docker.com/get-docker/) + Docker Compose **v2** | Compose v2 (`docker compose`, sans tiret) | lancer l'application et PostgreSQL                |
+| [Node.js](https://nodejs.org/)                                        | **26** (voir `.nvmrc`)                    | hooks Git (Lab 2) et développement hors conteneur |
 
 Pour vérifier :
 
@@ -73,5 +73,25 @@ Une variable de `.env.example` manque dans ton `.env`. Compare les deux fichiers
 
 **`Error: Cannot find module ...`**
 Les dépendances ne sont pas installées : lance `npm ci` (après `nvm use`).
+
+## Contribuer
+
+On ne pousse jamais directement sur `main` : chaque modification part d'un ticket et passe par une pull request.
+
+1. **Une branche par ticket**, créée depuis `main` à jour, nommée `type/numero-description` :
+
+   ```bash
+   git switch main
+   git pull
+   git switch -c fix/11-injection-sql
+   ```
+
+2. **Des messages de commit au format [Conventional Commits](https://www.conventionalcommits.org/fr/)** : `type: description`, par exemple `feat: ajouter la recherche` ou `fix: corriger le chevauchement`. Types courants : `feat`, `fix`, `docs`, `chore`, `refactor`, `test`.
+3. **Une pull request par ticket**, avec `Closes #n` dans la description, relue et approuvée par un·e coéquipier·e, puis fusionnée en **squash merge**.
+4. **Les hooks Git sont installés par `npm install`** (script `prepare`, avec Husky) :
+   - `commit-msg` : commitlint refuse un message qui ne respecte pas Conventional Commits ;
+   - `pre-commit` : refuse tout `.env`, puis lint-staged lance ESLint, Prettier et secretlint sur les fichiers indexés.
+
+Commandes utiles : `npm run lint` (vérifier le code) et `npm run format` (formater tout le projet).
 
 ## Équipe
